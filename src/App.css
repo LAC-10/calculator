@@ -1,0 +1,149 @@
+body {
+  margin: 0;
+  font-family: 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f0f0f0;
+}
+
+.calculator-container {
+  background-color: #3b3b3b;
+  padding: 15px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header-text {
+  color: #a0a0a0;
+  font-size: 0.7em;
+  text-align: center;
+  margin-bottom: 5px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.display-area {
+  background-color: #1c1c1c;
+  color: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: right;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.current-input {
+  font-size: 1.2em;
+  color: rgba(255, 255, 255, 0.6);
+  min-height: 1.2em;
+}
+
+.result-display {
+  font-size: 3.5em;
+  font-weight: 300;
+  letter-spacing: -1px;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.btn {
+  padding: 20px 0;
+  font-size: 1.8em;
+  border: none;
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  transition: background-color 0.1s ease, transform 0.05s ease;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 500;
+}
+
+.btn-number {
+  background-color: #505050;
+}
+
+.btn-operator, .btn-plus {
+  background-color: #ff9500;
+}
+
+.btn-clear {
+  background-color: #d4d4d2;
+  color: #1c1c1c;
+}
+
+.btn-equals {
+  background-color: #505050;
+  color: #fff;
+}
+
+/* Custom Button Layout */
+
+/* C button (13th element) */
+.button-grid :nth-child(13) { 
+  grid-column: 1 / span 1;
+  grid-row: 4 / span 1;
+  background-color: #d4d4d2;
+  color: #1c1c1c;
+}
+
+/* 0 button (14th element) */
+.button-grid :nth-child(14) { 
+  grid-column: 2 / span 1;
+  grid-row: 4 / span 1;
+  background-color: #505050;
+}
+
+/* = button (15th element) */
+.button-grid :nth-child(15) { 
+  grid-column: 3 / span 1;
+  grid-row: 4 / span 1;
+  background-color: #505050;
+}
+
+/* + button (16th element) */
+.button-grid :nth-child(16) { 
+  grid-column: 4 / span 1;
+  grid-row: 4 / span 1;
+  background-color: #ff9500;
+}
+
+/* Surname button (17th element) */
+.btn-surname {
+  grid-column: 1 / span 4;
+  background-color: #007aff;
+  font-size: 1.5em;
+  padding: 15px 0;
+  border-radius: 15px; 
+  margin-top: 5px;
+  aspect-ratio: unset;
+}
+
+.btn:hover {
+  filter: brightness(1.15);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
